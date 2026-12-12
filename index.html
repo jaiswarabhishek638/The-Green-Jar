@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Green Jar — Organic Moringa Powder</title>
+    <link rel="stylesheet" href="./style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <!-- NAV -->
+    <nav>
+        <a href="#hero" class="nav-brand">
+            <div class="nav-logo">🌿</div>
+            <span class="nav-name">The Green Jar</span>
+        </a>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#products">Products</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#ingredients">Ingredients</a>
+            <a href="#checkout">Shop</a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode"></button>
+            <button class="btn-login" onclick="openModal('login')">Log in</button>
+            <button class="btn-signup" onclick="openModal('signup')">
+                Sign up
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HERO -->
+    <section id="hero">
+        <div class="hero-bg-blob"></div>
+        <div class="hero-tag">🌱 100% Organic &amp; Certified</div>
+
+        <!-- 3D Jar -->
+        <div class="hero-3d-container">
+            <div class="jar-3d">
+                <svg class="jar-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bodyGrad" cx="38%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                            <stop offset="40%" stop-color="#e8f5e0" stop-opacity="0.6" />
+                            <stop offset="100%" stop-color="#b8d9a0" stop-opacity="0.3" />
+                        </radialGradient>
+                        <radialGradient id="lidGrad" cx="40%" cy="30%" r="60%">
+                            <stop offset="0%" stop-color="#5ab83f" />
+                            <stop offset="60%" stop-color="#2d6a1f" />
+                            <stop offset="100%" stop-color="#1a4010" />
+                        </radialGradient>
+                        <radialGradient id="powderGrad" cx="40%" cy="40%" r="55%">
+                            <stop offset="0%" stop-color="#c8e89a" />
+                            <stop offset="100%" stop-color="#8abe5a" />
+                        </radialGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="6" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                        <ellipse id="shine" cx="0" cy="0" rx="18" ry="8" fill="white" opacity="0.4" />
+                    </defs>
+
+                    <!-- Shadow -->
+                    <ellipse cx="140" cy="270" rx="70" ry="10" fill="rgba(45,106,31,0.12)" />
+
+                    <!-- Jar body -->
+                    <path d="M75 115 Q70 240 78 250 Q140 265 202 250 Q210 240 205 115 Z" fill="url(#bodyGrad)"
+                        stroke="#a0c880" stroke-width="1.5" />
+
+                    <!-- Powder inside -->
+                    <path
+                        d="M80 175 Q90 168 110 172 Q140 165 170 172 Q192 168 200 175 Q200 240 198 248 Q140 260 82 248 Z"
+                        fill="url(#powderGrad)" opacity="0.7" />
+
+                    <!-- Jar body glass sheen -->
+                    <path d="M82 120 Q80 185 82 230 Q88 122 100 118 Z" fill="white" opacity="0.25" rx="4" />
+                    <path d="M172 118 Q184 122 188 230 Q190 185 188 120 Z" fill="white" opacity="0.1" />
+
+                    <!-- Neck -->
+                    <rect x="98" y="92" width="84" height="28" rx="6" fill="#c8e0b0" stroke="#a0c880"
+                        stroke-width="1" />
+                    <rect x="98" y="92" width="26" height="28" rx="4" fill="white" opacity="0.2" />
+
+                    <!-- Lid -->
+                    <rect x="86" y="62" width="108" height="38" rx="14" fill="url(#lidGrad)" stroke="#1a4010"
+                        stroke-width="1.5" />
+                    <rect x="86" y="62" width="34" height="38" rx="10" fill="white" opacity="0.15" />
+                    <ellipse cx="140" cy="66" rx="40" ry="6" fill="white" opacity="0.12" />
+
+                    <!-- Label on lid -->
+                    <text x="140" y="84" text-anchor="middle" fill="white" font-size="9" font-weight="700"
+                        font-family="'Playfair Display',serif" letter-spacing="0.5">
+                        The Green Jar
+                    </text>
+
+                    <!-- Label on jar -->
+                    <rect x="95" y="138" width="90" height="60" rx="8" fill="white" opacity="0.85" stroke="#d0e4c0"
+                        stroke-width="1" />
+                    <text x="140" y="155" text-anchor="middle" fill="#1a4010" font-size="7.5" font-weight="700"
+                        font-family="'Playfair Display',serif">
+                        ORGANIC
+                    </text>
+                    <text x="140" y="167" text-anchor="middle" fill="#2d6a1f" font-size="11" font-weight="700"
+                        font-family="'Playfair Display',serif">
+                        MORINGA
+                    </text>
+                    <text x="140" y="178" text-anchor="middle" fill="#3d5a2a" font-size="7"
+                        font-family="Inter,sans-serif">
+                        POWDER
+                    </text>
+                    <line x1="105" y1="183" x2="175" y2="183" stroke="#d0e4c0" stroke-width="0.75" />
+                    <text x="140" y="192" text-anchor="middle" fill="#6b8f52" font-size="6.5"
+                        font-family="Inter,sans-serif">
+                        200g · Premium Grade
+                    </text>
+
+                    <!-- Sparkle dots -->
+                    <circle cx="215" cy="110" r="3" fill="#c9a84c" opacity="0.7" />
+                    <circle cx="220" cy="95" r="2" fill="#4a9e30" opacity="0.6" />
+                    <circle cx="60" cy="135" r="2.5" fill="#c9a84c" opacity="0.5" />
+                    <circle cx="52" cy="115" r="1.5" fill="#4a9e30" opacity="0.5" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="hero-title">
+            Nature's most <span>powerful</span><br />green superfood
+        </h1>
+
+        <div class="hero-editable" contenteditable="true" data-placeholder="Click to edit your custom message...">
+            <span class="edit-hint">✏️ editable</span>
+            Pure, raw, and cold-processed moringa powder — packed with 92 nutrients,
+            46 antioxidants, and all 9 essential amino acids. One teaspoon a day,
+            every day.
+        </div>
+
+        <div class="hero-cta">
+            <a href="#checkout" class="btn-primary">Shop Now →</a>
+            <a href="#benefits" class="btn-outline">Explore Benefits</a>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Discover more</span>
+            <svg viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- PAGE 2: PRODUCTS -->
+    <section id="products">
+        <div style="text-align: center; max-width: 1000px; margin: 0 auto">
+            <span class="section-label">Our Collection</span>
+            <h2 class="section-title">Choose your moringa</h2>
+            <p class="section-sub">
+                Cold-processed within 24 hours of harvest to preserve every nutrient.
+                No fillers, no additives — just pure moringa.
+            </p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card fade-in">
+                <div class="product-img-area">
+                    <div class="product-3d-model">
+                        <svg width="140" height="180" viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="jar1g" cx="38%" cy="35%" r="60%">
+                                    <stop offset="0%" stop-color="#e8f5e0" />
+                                    <stop offset="100%" stop-color="#c0dea0" />
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="70" cy="174" rx="38" ry="5" fill="rgba(45,106,31,0.1)" />
+                            <path d="M36 62 Q33 130 37 140 Q70 150 103 140 Q107 130 104 62 Z" fill="url(#jar1g)"
+                                stroke="#a0c880" stroke-width="1.2" />
+                            <path d="M38 100 Q48 95 70 98 Q92 95 102 100 Q102 132 101 138 Q70 146 39 138 Z"
+                                fill="#9ccc65" opacity="0.5" />
+                            <rect x="48" y="48" width="44" height="18" rx="4" fill="#c8e0b0" stroke="#a0c880"
+                                stroke-width="0.8" />
+                            <rect x="40" y="32" width="60" height="22" rx="9" fill="#2d6a1f" stroke="#1a4010"
+                                stroke-width="1" />
+                            <text x="70" y="46" text-anchor="middle" fill="white" font-size="7" font-weight="700"
+                                font-family="sans-serif">
+                                THE GREEN JAR
+                            </text>
+                            <rect x="46" y="72" width="48" height="38" rx="5" fill="white" opacity="0.85"
+                                stroke="#d0e4c0" stroke-width="0.7" />
+                            <text x="70" y="83" text-anchor="middle" fill="#1a4010" font-size="5.5" font-weight="700"
+                                font-family="sans-serif">
+                                MORINGA
+                            </text>
+                            <text x="70" y="93" text-anchor="middle" fill="#2d6a1f" font-size="8" font-weight="700"
+                                font-family="sans-serif">
+                                CLASSIC
+                            </text>
+                            <text x="70" y="103" text-anchor="middle" fill="#6b8f52" font-size="4.5"
+                                font-family="sans-serif">
+                                200g · Powder
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="product-body">
+                    <div class="product-name">Moringa Classic Powder</div>
+                    <div class="product-desc">
+                        Our signature cold-pressed moringa leaf powder. Rich in iron,
+                        calcium, and vitamins A, C, E. Perfect for smoothies, teas, and
+                        cooking.
+                    </div>
+                    <div class="product-features">
+                        <span class="tag">🌿 100% Organic</span>
+                        <span class="tag">❄️ Cold-Pressed</span>
+                        <span class="tag">200g</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="price">₹799</span>
+                        <span class="price-old">₹999</span>
+                        <span class="price-unit">/ jar</span>
+                    </div>
+                    <button class="btn-buy" onclick="addToCart('Moringa Classic Powder', '₹799')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card featured fade-in">
+                <div class="product-img-area">
+                    <div class="product-3d-model" style="animation-delay: 0.5s">
+                        <svg width="140" height="200" viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="jar2g" cx="38%" cy="35%" r="60%">
+                                    <stop offset="0%" stop-color="#f0f8e8" />
+                                    <stop offset="100%" stop-color="#c8e0a0" />
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="70" cy="194" rx="42" ry="6" fill="rgba(45,106,31,0.1)" />
+                            <path d="M32 66 Q28 148 34 156 Q70 168 106 156 Q112 148 108 66 Z" fill="url(#jar2g)"
+                                stroke="#a0c880" stroke-width="1.2" />
+                            <path d="M35 112 Q50 105 70 110 Q90 105 105 112 Q105 148 103 154 Q70 163 37 154 Z"
+                                fill="#9ccc65" opacity="0.5" />
+                            <rect x="46" y="50" width="48" height="20" rx="4" fill="#c8e0b0" stroke="#a0c880"
+                                stroke-width="0.8" />
+                            <rect x="36" y="30" width="68" height="26" rx="10" fill="#c9a84c" stroke="#a0882a"
+                                stroke-width="1" />
+                            <text x="70" y="47" text-anchor="middle" fill="white" font-size="7" font-weight="700"
+                                font-family="sans-serif">
+                                THE GREEN JAR
+                            </text>
+                            <rect x="44" y="78" width="52" height="46" rx="5" fill="white" opacity="0.88"
+                                stroke="#d0e4c0" stroke-width="0.7" />
+                            <text x="70" y="90" text-anchor="middle" fill="#1a4010" font-size="5.5" font-weight="700"
+                                font-family="sans-serif">
+                                MORINGA
+                            </text>
+                            <text x="70" y="101" text-anchor="middle" fill="#c9a84c" font-size="9" font-weight="700"
+                                font-family="sans-serif">
+                                GOLD
+                            </text>
+                            <text x="70" y="115" text-anchor="middle" fill="#6b8f52" font-size="4.5"
+                                font-family="sans-serif">
+                                400g · Premium
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="product-body">
+                    <div class="product-name">Moringa Gold Premium</div>
+                    <div class="product-desc">
+                        Triple-filtered, ultra-fine premium moringa powder. Highest
+                        nutrient density from highland farms, shade-dried at low
+                        temperature for maximum bioavailability.
+                    </div>
+                    <div class="product-features">
+                        <span class="tag">🥇 Premium Grade</span>
+                        <span class="tag">🏔️ Highland Farm</span>
+                        <span class="tag">🌡️ Low-Temp Dried</span>
+                        <span class="tag">400g</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="price">₹1,499</span>
+                        <span class="price-old">₹1,899</span>
+                        <span class="price-unit">/ jar</span>
+                    </div>
+                    <button class="btn-buy" onclick="addToCart('Moringa Gold Premium', '₹1,499')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: BENEFITS -->
+    <section id="benefits">
+        <div style="text-align: center; max-width: 1000px; margin: 0 auto">
+            <span class="section-label">Why Moringa</span>
+            <h2 class="section-title">12 reasons to go green</h2>
+            <p class="section-sub">
+                Scientists call moringa the "miracle tree." Here's what that means for
+                your body, every single day.
+            </p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">💪</div>
+                <div class="benefit-title">Builds muscle strength</div>
+                <div class="benefit-text">
+                    Contains all 9 essential amino acids — a complete protein source
+                    rivaling animal protein.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🧠</div>
+                <div class="benefit-title">Sharpens mental focus</div>
+                <div class="benefit-text">
+                    High in vitamins B6 and E which support cognitive function and
+                    reduce brain fog.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-title">Boosts energy naturally</div>
+                <div class="benefit-text">
+                    Iron-rich formula fights fatigue without caffeine — clean, sustained
+                    energy all day.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🛡️</div>
+                <div class="benefit-title">Strengthens immunity</div>
+                <div class="benefit-text">
+                    Vitamin C levels 7× higher than oranges — your daily immune fortress
+                    in one spoon.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🦴</div>
+                <div class="benefit-title">Fortifies bones & joints</div>
+                <div class="benefit-text">
+                    Calcium content 17× higher than milk. Supports bone density and
+                    joint flexibility.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🌸</div>
+                <div class="benefit-title">Glows skin from within</div>
+                <div class="benefit-text">
+                    Antioxidants and vitamin A promote collagen production and healthy,
+                    radiant skin.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">❤️</div>
+                <div class="benefit-title">Supports heart health</div>
+                <div class="benefit-text">
+                    Oleic acid and potassium regulate blood pressure and reduce LDL
+                    cholesterol naturally.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🩸</div>
+                <div class="benefit-title">Regulates blood sugar</div>
+                <div class="benefit-text">
+                    Isothiocyanates help stabilize blood glucose and improve insulin
+                    sensitivity.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🔥</div>
+                <div class="benefit-title">Reduces inflammation</div>
+                <div class="benefit-text">
+                    46 active antioxidants combat oxidative stress and chronic
+                    inflammation at the cellular level.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">🫁</div>
+                <div class="benefit-title">Cleanses the liver</div>
+                <div class="benefit-text">
+                    Chlorogenic acid and quercetin support liver detoxification and
+                    reduce enzyme stress.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">😴</div>
+                <div class="benefit-title">Improves sleep quality</div>
+                <div class="benefit-text">
+                    Tryptophan and magnesium promote serotonin production for deeper,
+                    more restful sleep.
+                </div>
+            </div>
+            <div class="benefit-card fade-in">
+                <div class="benefit-icon">⚖️</div>
+                <div class="benefit-title">Aids healthy weight</div>
+                <div class="benefit-text">
+                    High fiber content regulates digestion, reduces cravings, and
+                    supports healthy metabolism.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: INGREDIENTS -->
+    <section id="ingredients">
+        <div class="ingredients-inner">
+            <div style="text-align: center; margin-bottom: 3rem">
+                <span class="section-label">What's inside</span>
+                <h2 class="section-title">Pure nutrition per 100g</h2>
+                <p class="section-sub" style="margin: 0 auto">
+                    Nothing hidden. No additives. Just the full nutritional profile of
+                    pure moringa leaf powder.
+                </p>
+            </div>
+
+            <div class="ingredients-layout">
+                <div class="ingredient-visual">
+                    <svg width="240" height="300" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="bigJarG" cx="38%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                                <stop offset="100%" stop-color="#c0dea0" stop-opacity="0.6" />
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="120" cy="294" rx="62" ry="8" fill="rgba(45,106,31,0.1)" />
+                        <path d="M56 100 Q50 230 58 245 Q120 265 182 245 Q190 230 184 100 Z" fill="url(#bigJarG)"
+                            stroke="#a0c880" stroke-width="1.5" />
+                        <path d="M60 170 Q80 160 120 166 Q160 160 180 170 Q180 237 178 244 Q120 260 62 244 Z"
+                            fill="#9ccc65" opacity="0.55" />
+                        <rect x="78" y="80" width="84" height="26" rx="5" fill="#c8e0b0" stroke="#a0c880"
+                            stroke-width="1" />
+                        <rect x="62" y="48" width="116" height="40" rx="14" fill="#2d6a1f" stroke="#1a4010"
+                            stroke-width="1.5" />
+                        <text x="120" y="72" text-anchor="middle" fill="white" font-size="9" font-weight="700"
+                            font-family="'Playfair Display',serif">
+                            The Green Jar
+                        </text>
+                        <rect x="74" y="122" width="92" height="70" rx="8" fill="white" opacity="0.88" stroke="#d0e4c0"
+                            stroke-width="1" />
+                        <text x="120" y="138" text-anchor="middle" fill="#1a4010" font-size="8" font-weight="700"
+                            font-family="sans-serif">
+                            ORGANIC MORINGA
+                        </text>
+                        <text x="120" y="150" text-anchor="middle" fill="#2d6a1f" font-size="12" font-weight="700"
+                            font-family="'Playfair Display',serif">
+                            POWDER
+                        </text>
+                        <line x1="82" y1="157" x2="158" y2="157" stroke="#d0e4c0" stroke-width="0.75" />
+                        <text x="120" y="167" text-anchor="middle" fill="#6b8f52" font-size="7"
+                            font-family="sans-serif">
+                            200g Net Weight
+                        </text>
+                        <text x="120" y="180" text-anchor="middle" fill="#6b8f52" font-size="6"
+                            font-family="sans-serif">
+                            FSSAI Certified · Non-GMO
+                        </text>
+                        <!-- leaf decor -->
+                        <path d="M30 80 Q40 60 60 70 Q50 90 30 80Z" fill="#4a9e30" opacity="0.3" />
+                        <path d="M210 120 Q225 100 215 85 Q200 100 210 120Z" fill="#4a9e30" opacity="0.25" />
+                    </svg>
+                </div>
+
+                <div class="ingredients-list">
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🥛</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Protein</div>
+                            <div class="ingr-amount">27g per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 82%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🦴</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Calcium</div>
+                            <div class="ingr-amount">2003mg per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🩸</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Iron</div>
+                            <div class="ingr-amount">28mg per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🍊</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Vitamin C</div>
+                            <div class="ingr-amount">220mg per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🥕</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Vitamin A (β-carotene)</div>
+                            <div class="ingr-amount">18mg per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🫘</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Potassium</div>
+                            <div class="ingr-amount">1324mg per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🌿</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Magnesium</div>
+                            <div class="ingr-amount">368mg per 100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="ingredient-row">
+                        <div class="ingr-icon">🔥</div>
+                        <div class="ingr-info">
+                            <div class="ingr-name">Antioxidants (ORAC)</div>
+                            <div class="ingr-amount">157,000 µmol TE/100g</div>
+                        </div>
+                        <div class="ingr-bar-wrap">
+                            <div class="ingr-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: CHECKOUT -->
+    <section id="checkout">
+        <div style="text-align: center; margin-bottom: 2.5rem">
+            <span class="section-label">Secure Checkout</span>
+            <h2 class="section-title">Complete your order</h2>
+            <p class="section-sub" style="margin: 0 auto">
+                Your order confirmation will be sent to your email immediately after
+                purchase.
+            </p>
+        </div>
+
+        <div class="checkout-inner">
+            <!-- Order Summary -->
+            <div class="checkout-summary">
+                <div style="
+              font-weight: 700;
+              font-size: 1rem;
+              color: var(--text);
+              margin-bottom: 1rem;
+            ">
+                    Order Summary
+                </div>
+                <div id="cart-items">
+                    <div class="order-item">
+                        <div class="order-img">🫙</div>
+                        <div>
+                            <div class="order-name">Moringa Classic Powder</div>
+                            <div class="order-qty">200g × 1</div>
+                        </div>
+                        <div class="order-price">₹799</div>
+                    </div>
+                </div>
+                <div class="order-item" style="border: none; margin-top: 0.5rem; padding: 0.5rem 0">
+                    <div style="font-size: 0.8rem; color: var(--text3)">Shipping</div>
+                    <div class="order-price" style="color: var(--accent2); font-size: 0.85rem">
+                        FREE
+                    </div>
+                </div>
+                <div class="order-total">
+                    <span>Total</span>
+                    <span id="cart-total">₹799</span>
+                </div>
+                <div class="email-confirm-note">
+                    <span>📧</span>
+                    <span>A detailed order confirmation and digital receipt will be sent to
+                        your email within 2 minutes of purchase.</span>
+                </div>
+            </div>
+
+            <!-- Payment Form -->
+            <div class="checkout-form">
+                <div class="form-title">Payment Details</div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Priya Sharma" id="pay-name" />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="priya@example.com" id="pay-email" />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="+91 98765 43210" id="pay-phone" />
+                </div>
+
+                <div style="
+              font-size: 0.8rem;
+              font-weight: 600;
+              color: var(--text2);
+              margin: 1rem 0 0.5rem;
+            ">
+                    Payment Method
+                </div>
+                <div class="card-row">
+                    <span class="card-icon active" title="Visa">💳</span>
+                    <span class="card-icon" title="UPI">📱</span>
+                    <span class="card-icon" title="Net Banking">🏦</span>
+                    <span class="card-icon" title="Wallet">👛</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="4242  4242  4242  4242" maxlength="19" oninput="formatCard(this)" />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM / YY" maxlength="7" />
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="•••" maxlength="3" />
+                    </div>
+                </div>
+
+                <button class="pay-btn" onclick="processPayment()">
+                    🔒 Pay Securely Now
+                </button>
+                <div class="secure-note">
+                    🔐 SSL Encrypted · PCI Compliant · Razorpay Powered
+                </div>
+                <div id="pay-success" class="success-banner">
+                    ✅ Payment successful! Check your inbox for order confirmation.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#hero" class="nav-brand" style="margin-bottom: 0.5rem; display: flex">
+                        <div class="nav-logo" style="margin-right: 10px">🌿</div>
+                        <span class="nav-name">The Green Jar</span>
+                    </a>
+                    <p>
+                        Premium organic moringa powder sourced from certified highland
+                        farms. Cold-processed to preserve every nutrient.
+                    </p>
+                    <div class="social-links" style="margin-top: 1rem">
+                        <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">📸</a>
+                        <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">📘</a>
+                        <a href="https://twitter.com" target="_blank" class="social-link" title="X / Twitter">🐦</a>
+                        <a href="https://youtube.com" target="_blank" class="social-link" title="YouTube">▶️</a>
+                        <a href="https://wa.me/919876543210" target="_blank" class="social-link" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="#products">Moringa Classic</a>
+                    <a href="#products">Moringa Gold</a>
+                    <a href="#checkout">Bundle Deals</a>
+                    <a href="#">Subscription</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Learn</h4>
+                    <a href="#benefits">Benefits</a>
+                    <a href="#ingredients">Nutrition Facts</a>
+                    <a href="#">Recipes</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">Returns</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-contact">
+                    <span>📧 hello@thegreenjar.in</span>
+                    <span>📞 +91 98765 43210</span>
+                </div>
+                <div class="footer-copy">
+                    © 2025 The Green Jar. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIN / SIGNUP MODAL -->
+    <div class="modal-overlay" id="auth-modal" onclick="closeModalOutside(event)">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 id="modal-title">Welcome back</h2>
+            <p id="modal-subtitle">
+                Sign in to track your orders and manage subscriptions.
+            </p>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchTab('login')">
+                    Log in
+                </button>
+                <button class="modal-tab" onclick="switchTab('signup')">
+                    Sign up
+                </button>
+            </div>
+
+            <div id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="you@example.com" id="l-email" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" id="l-pass" />
+                </div>
+                <button class="pay-btn" onclick="handleLogin()">
+                    Log in to account
+                </button>
+                <div class="modal-footer">
+                    Forgot your password?
+                    <a onclick="alert('Password reset email sent!')">Reset it</a>
+                </div>
+            </div>
+
+            <div id="signup-form" style="display: none">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your name" id="s-name" />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="you@example.com" id="s-email" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Min. 8 characters" id="s-pass" />
+                </div>
+                <button class="pay-btn" onclick="handleSignup()">
+                    Create free account
+                </button>
+                <div class="modal-footer">
+                    By signing up you agree to our
+                    <a href="#">Terms &amp; Privacy Policy</a>
+                </div>
+            </div>
+
+            <div id="auth-success" class="success-banner"></div>
+        </div>
+    </div>
+</body>
+<script src="./script.js"></script>
+</html>
